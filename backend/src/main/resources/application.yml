@@ -1,0 +1,92 @@
+spring:
+  application:
+    name: smart-teaching-platform
+  
+  # 禁用Spring Security的默认用户生成
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/teaching_platform?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+      cache-prep-stmts: true
+      prep-stmt-cache-size: 250
+      prep-stmt-cache-sql-limit: 2048
+      use-server-prep-stmts: true
+      use-local-session-state: true
+      rewrite-batched-statements: true
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true  # 临时启用SQL日志，用于调试
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true  # 格式化SQL输出
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+  # AI配置 - 智谱AI (ChatGLM)
+  ai:
+    openai:
+      api-key: 90d8e3a9b8144b6cb34edf0a956fb4df.GCMpBEUDfqGCRKaT
+      base-url: https://open.bigmodel.cn/api/paas/v4
+      model: glm-4-flash
+
+# MinIO配置（本地运行时如果未安装MinIO，可以暂时注释掉）
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: teaching-platform
+
+# JWT配置
+jwt:
+  secret: smart-teaching-platform-secret-key-2024
+  expiration: 86400000 # 24小时
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# 日志配置
+# 文件上传配置
+file:
+  upload-dir: ${user.home}/teaching-platform-uploads
+
+logging:
+  level:
+    root: INFO
+    com.smartteaching: DEBUG  # 临时启用DEBUG日志，用于调试注册问题
+    org.hibernate.SQL: DEBUG  # 显示SQL语句
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE  # 显示SQL参数
+    org.springframework.transaction: DEBUG  # 显示事务信息
+
